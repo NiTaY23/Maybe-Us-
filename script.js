@@ -307,3 +307,24 @@ confirmDateBtn.addEventListener('click', async () => {
         console.error(error);
     }
 });
+
+
+
+const timeSelect = document.getElementById('timeInput');
+
+for (let hour = 7; hour <= 23; hour++) {
+    for (let minute = 0; minute < 60; minute += 30) {
+
+        if (hour === 23 && minute > 0) continue;
+
+        const time = 
+            String(hour).padStart(2, '0') + ':' +
+            String(minute).padStart(2, '0');
+
+        const option = document.createElement('option');
+        option.value = time;
+        option.textContent = time;
+
+        timeSelect.appendChild(option);
+    }
+}
