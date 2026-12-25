@@ -1,0 +1,573 @@
+
+:root {
+    --background: #f5f0e9;
+    --card: #fcfaf6;
+    --burgundy: #743b43;
+    --burgundy-dark: #542b32;
+    --dark: #302b29;
+    --muted: #94827b;
+    --line: #e8ddd3;
+    --accent: #b58b83;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(210, 188, 171, 0.20),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 85%,
+            rgba(145, 94, 89, 0.09),
+            transparent 45%
+        ),
+        var(--background);
+
+    color: var(--dark);
+    font-family: 'Assistant', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.5);
+    filter: blur(120px);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 530px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    position: relative;
+    width: 100%;
+    padding: 52px 42px 38px;
+
+    background: rgba(252, 250, 246, 0.96);
+    border: 1px solid rgba(190, 165, 149, 0.38);
+    border-radius: 5px;
+
+    text-align: center;
+
+    box-shadow:
+        0 25px 70px rgba(68, 48, 39, 0.08),
+        0 3px 10px rgba(68, 48, 39, 0.025);
+
+    animation: cardEnter 0.8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(190, 165, 149, 0.23);
+    pointer-events: none;
+}
+
+.hidden {
+    display: none;
+}
+
+/* כותרת עליונה */
+
+.top-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    color: var(--muted);
+    font-size: 0.83rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+
+    margin-bottom: 36px;
+}
+
+.label-line {
+    width: 25px;
+    height: 1px;
+    background: #cdb8aa;
+}
+
+/* עיטור מרכזי */
+
+.illustration {
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 27px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.illustration-circle {
+    width: 78px;
+    height: 78px;
+
+    background: #f1e6df;
+    border: 1px solid #e4d2c7;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.illustration-circle span {
+    font-size: 31px;
+    color: var(--burgundy);
+}
+
+/* טקסט */
+
+.intro-text {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 13px;
+    font-weight: 400;
+}
+
+h1 {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: clamp(2.5rem, 7vw, 3.45rem);
+    font-weight: 500;
+    line-height: 1.22;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+}
+
+h1 span {
+    color: var(--burgundy);
+}
+
+/* מפריד */
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    margin: 27px auto;
+    width: 145px;
+}
+
+.divider > span:not(.divider-heart) {
+    width: 44px;
+    height: 1px;
+    background: var(--line);
+}
+
+.divider-heart {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+/* תיאור */
+
+.description {
+    color: #766b65;
+    font-size: 1.08rem;
+    line-height: 1.9;
+    font-weight: 400;
+}
+
+/* כפתורים */
+
+.actions {
+    margin-top: 34px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 54px;
+}
+
+.btn {
+    border-radius: 3px;
+    padding: 13px 30px;
+    min-width: 132px;
+
+    font-family: 'Assistant', sans-serif;
+    font-size: 1.04rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.yes {
+    background: var(--burgundy);
+    color: #fffaf5;
+    border: 1px solid var(--burgundy);
+
+    box-shadow: 0 5px 15px rgba(116, 59, 67, 0.15);
+
+    position: relative;
+    z-index: 20;
+}
+
+.yes span {
+    margin-right: 7px;
+    font-size: 0.8rem;
+}
+
+.yes:hover {
+    background: var(--burgundy-dark);
+    border-color: var(--burgundy-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(116, 59, 67, 0.22);
+}
+
+.no-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.no {
+    background: transparent;
+    border: 1px solid #d8c9be;
+    color: #776b65;
+    position: relative;
+}
+
+.no:hover {
+    background: #f3ece5;
+}
+
+/* כפתור הלא - הלוגיקה המקורית */
+
+.no.moving {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 15;
+    margin: 0;
+    transition: transform 0.16s cubic-bezier(.2,.8,.2,1);
+}
+
+/* תחתית הכרטיס */
+
+.bottom-note {
+    margin-top: 34px;
+    color: #a19389;
+    font-size: 0.86rem;
+    font-weight: 400;
+}
+
+.card-number {
+    position: absolute;
+    bottom: 13px;
+    left: 0;
+    right: 0;
+
+    color: #c5b6ab;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    opacity: 0.7;
+}
+
+/* מסך הצלחה */
+
+.success-card {
+    padding-top: 58px;
+}
+
+.success-icon {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f1e6df;
+    border: 1px solid #e4d2c7;
+    border-radius: 50%;
+
+    font-size: 34px;
+    color: var(--burgundy);
+
+    animation: heartBeat 1.8s ease-in-out infinite;
+}
+
+.success-label {
+    color: var(--muted);
+    margin-bottom: 13px;
+    font-size: 1rem;
+}
+
+.date-question {
+    margin: 29px auto 0;
+    padding: 20px 16px;
+
+    background: #f5eee7;
+    border: 1px solid #e9ddd2;
+    border-radius: 3px;
+}
+
+.date-question p {
+    color: var(--burgundy);
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.date-question span {
+    display: block;
+    margin-top: 8px;
+    color: #918078;
+    font-size: 0.95rem;
+}
+
+/* לבבות ברקע */
+
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.background-heart {
+    position: absolute;
+    bottom: -40px;
+    color: #a77a79;
+    opacity: 0;
+    animation: floatUp linear forwards;
+}
+
+/* חגיגה */
+
+#confettiLayer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.heart-confetti {
+    position: fixed;
+    top: -40px;
+    animation: fallHeart linear forwards;
+}
+
+/* אנימציות */
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    20% {
+        transform: scale(1.1);
+    }
+    40% {
+        transform: scale(1);
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.24;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(28deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fallHeart {
+    0% {
+        transform: translateY(-5vh) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.85;
+    }
+    100% {
+        transform: translateY(110vh) rotate(240deg);
+        opacity: 0;
+    }
+}
+
+/* התאמה לטלפון */
+
+@media (max-width: 500px) {
+    body {
+        padding: 16px;
+    }
+
+    .card {
+        padding: 43px 22px 42px;
+    }
+
+    .top-label {
+        margin-bottom: 28px;
+        font-size: 0.78rem;
+    }
+
+    .illustration {
+        margin-bottom: 22px;
+    }
+
+    h1 {
+        font-size: clamp(2.25rem, 9vw, 2.8rem);
+    }
+
+    .description {
+        font-size: 1rem;
+    }
+
+    .actions {
+        gap: 10px;
+    }
+
+    .btn {
+        min-width: 112px;
+        padding: 12px 17px;
+        font-size: 0.98rem;
+    }
+
+    .bottom-note {
+        font-size: 0.78rem;
+        line-height: 1.7;
+    }
+}
+
+/* נגישות */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+.date-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    text-align: right;
+}
+
+.date-fields label {
+    color: #766b65;
+    font-size: 0.9rem;
+    margin-top: 7px;
+}
+
+.date-fields input,
+.date-fields select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dfd0c5;
+    border-radius: 3px;
+    background: #fcfaf6;
+    color: #302b29;
+    font-family: 'Assistant', sans-serif;
+    font-size: 1rem;
+    outline: none;
+}
+
+.date-fields input:focus,
+.date-fields select:focus {
+    border-color: #743b43;
+}
+
+#confirmDateBtn {
+    margin-top: 15px;
+    padding: 14px;
+    background: #743b43;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-family: 'Assistant', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#confirmDateBtn:hover {
+    background: #542b32;
+    transform: translateY(-2px);
+}
+
+#dateStatus {
+    text-align: center;
+    color: #743b43;
+    font-size: 0.95rem;
+    margin-top: 8px;
+}

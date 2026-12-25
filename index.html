@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f0e9">
+    <meta name="description" content="יש לי שאלה קטנה בשבילך">
+    <title>משהו שרציתי לשאול אותך</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+    <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+    <div id="confettiLayer" aria-hidden="true"></div>
+
+    <main class="main-container">
+
+        <!-- מסך השאלה -->
+
+        <section class="card" id="questionBox">
+
+            <div class="top-label">
+                <span class="label-line"></span>
+                <span>משהו קטן שרציתי לשאול</span>
+                <span class="label-line"></span>
+            </div>
+
+            <div class="illustration">
+                <div class="illustration-circle">
+                    <span>♥</span>
+                </div>
+            </div>
+
+            <p class="intro-text">אז חשבתי על זה קצת...</p>
+
+            <h1>
+                יש מצב<br>
+                <span>שניפגש לדייט?</span>
+            </h1>
+
+            <div class="divider">
+                <span></span>
+                <span class="divider-heart">✳</span>
+                <span></span>
+            </div>
+
+            <p class="description">
+                בלי תכנונים מסובכים.<br>
+                רק שנינו, ערב נחמד והזדמנות להכיר קצת יותר.
+            </p>
+
+            <div class="actions">
+
+                <button id="yesBtn" class="btn yes" type="button">
+                    ברור שכן
+                    <span>♥</span>
+                </button>
+
+                <div class="no-slot" id="noSlot">
+                    <button id="noBtn" class="btn no" type="button">
+                        פחות מתאים
+                    </button>
+                </div>
+
+            </div>
+
+            <p class="bottom-note">
+                לפעמים הדברים הכי טובים מתחילים בשאלה קטנה.
+            </p>
+
+            <div class="card-number">01 — 01</div>
+
+        </section>
+
+
+        <!-- מסך ההצלחה ובחירת הדייט -->
+
+        <section class="card success-card hidden" id="answerBox">
+
+            <div class="success-icon">♥</div>
+
+            <p class="success-label">איזה כיף שאמרת כן</p>
+
+            <h1>
+                אז זה רשמי.<br>
+                <span>יש לנו דייט.</span>
+            </h1>
+
+            <div class="divider">
+                <span></span>
+                <span class="divider-heart">✳</span>
+                <span></span>
+            </div>
+
+            <div class="date-question">
+
+                <p>אז מתי נפגשים?</p>
+
+                <span>תבחרי תאריך ושעה שנוחים לך, למקום אני כבר אדאג ;)</span>
+
+                <div class="date-fields">
+
+                    <label for="dateInput">תאריך הדייט</label>
+
+                    <input
+                        type="date"
+                        id="dateInput"
+                        required
+                    >
+
+                    <label for="timeInput">שעה</label>
+
+                    <select id="timeInput" required>
+                        <option value="">בחירת שעה</option>
+                        <option value="18:00">18:00</option>
+                        <option value="18:30">18:30</option>
+                        <option value="19:00">19:00</option>
+                        <option value="19:30">19:30</option>
+                        <option value="20:00">20:00</option>
+                        <option value="20:30">20:30</option>
+                        <option value="21:00">21:00</option>
+                        <option value="21:30">21:30</option>
+                        <option value="22:00">22:00</option>
+                    </select>
+
+                    <button
+                        type="button"
+                        id="confirmDateBtn"
+                    >
+                        מאשרת, יש לנו דייט ♥
+                    </button>
+
+                    <p
+                        id="dateStatus"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </div>
+
+            <p class="bottom-note">
+                נראה לי שהולך להיות לנו ערב יפה ♥
+            </p>
+
+            <div class="card-number">02 — 02</div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
